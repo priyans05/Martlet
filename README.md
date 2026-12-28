@@ -1,29 +1,20 @@
 # SwiftStudy *(working name)*
 
-> **Early work in progress.** This repository is in initial setup and does not include a runnable app yet. The project will be renamed to an independent name before its public release.
+> **Early work in progress.** No runnable app yet. Will be renamed to an independent name before public release.
 
-A native macOS app for learning Swift: read, save what you find, listen offline, and ask questions using the AI agent you already use.
+Learning Swift usually means juggling Swift Evolution tabs, saved articles, and copy-pasting context into AI chats by hand. This is a native macOS app that keeps your Swift reading library, notes, and your own AI agent in one place.
 
-## Planned for v1 (macOS)
+**Offline-first and private by default.** Notes, highlights, saved articles, and chats stay on your Mac; nothing leaves your device unless you ask an online agent.
 
-- **Offline Swift library** — Swift Evolution proposals and the latest edition of *The Swift Programming Language* book bundled for offline reading and search, with user-controlled updates and change markers.
-- **Notes, highlights & listening** — Notes across your library, highlights on proposals and book chapters that survive updates, and offline listening using macOS built-in speech (skipping code).
-- **Your own links & articles** — Save private offline copies of articles you choose, watch YouTube links in the official player, and open Apple's live documentation pages beside what you're reading or jump to Xcode.
-- **Bring your own AI agent** — Ask questions about the current page or your library using an installed agent or local model, with cited passages, saved searchable chats, read-only per-source controls, and MCP support for external coding agents.
+## v1 Roadmap (macOS)
 
-## Build order
-
-1. Offline Swift Evolution proposals and Swift book reader with search and updates.
-2. Notes, highlights, and offline listening.
-3. Saved articles, video links, and Apple documentation panel.
-4. In-app agent chat and read-only MCP access.
-
-## Status & contributing
-
-Architecture and the initial macOS SwiftUI project are coming next. Please hold off on large pull requests until the initial app structure is in place.
+- [ ] **Offline Swift library** — Swift Evolution proposals and the latest *Swift Programming Language* book, searchable offline with user-chosen updates and change markers.
+- [ ] **Notes, highlights & listening** — Notes across your library, highlights that survive updates, and offline listening with macOS speech (skipping code).
+- [ ] **Articles, videos & Apple docs** — Private offline copies of articles you save, YouTube in its official player, and quick access to Apple's official documentation or Xcode.
+- [ ] **Bring your own AI agent** — Ask about the current page or your library using your installed agent or local model, with cited passages, read-only source switches, and MCP for external agents.
 
 ## License
 
-Licensed under the [Apache License 2.0](LICENSE).
+Apache License 2.0 — see [LICENSE](LICENSE). Initial SwiftUI project coming next; please hold off on large PRs until it lands.
 
-*Swift and Xcode are trademarks of Apple Inc. This is an independent open-source project and is not affiliated with or endorsed by Apple.*
+*Swift and Xcode are trademarks of Apple Inc. Independent open-source project, not affiliated with or endorsed by Apple.*
