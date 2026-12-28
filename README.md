@@ -1,8 +1,10 @@
-# SwiftStudy *(working name)*
+# Martlet
 
-> **Early work in progress.** No runnable app yet. Will be renamed to an independent name before public release.
+**Learn Swift on Mac.**
 
-Learning Swift usually means juggling Swift Evolution tabs, saved articles, and copy-pasting context into AI chats by hand. This is a native macOS app that keeps your Swift reading library, notes, and your own AI agent in one place.
+> **Early work in progress.** No runnable app yet — architecture and the initial macOS SwiftUI project are coming next.
+
+Learning Swift usually means juggling Swift Evolution tabs, saved articles, and copy-pasting context into AI chats by hand. Martlet is a native macOS app that keeps your Swift reading library, notes, and your own AI agent in one place.
 
 **Offline-first and private by default.** Notes, highlights, saved articles, and chats stay on your Mac; nothing leaves your device unless you ask an online agent.
 
@@ -15,6 +17,6 @@ Learning Swift usually means juggling Swift Evolution tabs, saved articles, and 
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE). Initial SwiftUI project coming next; please hold off on large PRs until it lands.
+Apache License 2.0 — see [LICENSE](LICENSE). Please hold off on large pull requests until the initial macOS SwiftUI project lands.
 
-*Swift and Xcode are trademarks of Apple Inc. Independent open-source project, not affiliated with or endorsed by Apple.*
+*Swift and Xcode are trademarks of Apple Inc. Martlet is an independent open-source project and is not affiliated with or endorsed by Apple.*
