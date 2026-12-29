@@ -2,7 +2,7 @@
 
 **Learn Swift on Mac.**
 
-> **Early work in progress.** No runnable app yet — architecture and the initial macOS SwiftUI project are coming next.
+> **Early work in progress.** Initial macOS 15 SwiftUI project scaffold is in place; architecture decisions (ADRs) and v1 features are up next.
 
 Learning Swift usually means juggling Swift Evolution tabs, saved articles, and copy-pasting context into AI chats by hand. Martlet is a native macOS app that keeps your Swift reading library, notes, and your own AI agent in one place.
 
@@ -14,6 +14,15 @@ Learning Swift usually means juggling Swift Evolution tabs, saved articles, and 
 - [ ] **Notes, highlights & listening** — Notes across your library, highlights that survive updates, and offline listening with macOS speech (skipping code).
 - [ ] **Articles, videos & Apple docs** — Private offline copies of articles you save, YouTube in its official player, and quick access to Apple's official documentation or Xcode.
 - [ ] **Bring your own AI agent** — Ask about the current page or your library using your installed agent or local model, with cited passages, read-only source switches, and MCP for external agents.
+
+## Requirements & Building
+
+- macOS 15+ and Xcode with Swift 6.
+- Open `Martlet.xcodeproj` in Xcode, or run:
+
+```sh
+xcodebuild -project Martlet.xcodeproj -scheme Martlet -destination 'platform=macOS' test
+```
 
 ## License
 
