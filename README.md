@@ -26,6 +26,6 @@ xcodebuild -project Martlet.xcodeproj -scheme Martlet -destination 'platform=mac
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE). Please hold off on large pull requests until the initial macOS SwiftUI project lands.
+Apache License 2.0 — see [LICENSE](LICENSE). Please hold off on large pull requests until the first architecture decisions (ADRs) land.
 
 *Swift and Xcode are trademarks of Apple Inc. Martlet is an independent open-source project and is not affiliated with or endorsed by Apple.*
