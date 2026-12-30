@@ -1,7 +1,7 @@
 import SwiftUI
 import ViewModelKit
 
-struct ContentView: View {
+struct ShellView: View {
     @State private var viewModel: AnyViewModel<ShellViewModel.ViewState, ShellViewModel.ViewEvent>
 
     private var viewState: ShellViewModel.ViewState { viewModel.viewState }
@@ -27,7 +27,7 @@ struct ContentView: View {
     }
 }
 
-private extension ContentView {
+private extension ShellView {
     var sidebar: some View {
         List(selection: selectedSection) {
             librarySection
@@ -54,7 +54,7 @@ private extension ContentView {
     }
 }
 
-private extension ContentView {
+private extension ShellView {
     var readingList: some View {
         List(viewState.readings, selection: selectedReading) { item in
             readingRow(item)
@@ -91,7 +91,7 @@ private extension ContentView {
     }
 }
 
-private extension ContentView {
+private extension ShellView {
     @ViewBuilder
     var reader: some View {
         if let reading = viewState.reading {
@@ -116,7 +116,7 @@ private extension ContentView {
     }
 }
 
-private extension ContentView {
+private extension ShellView {
     var studyPanel: some View {
         VStack(spacing: 20) {
             panelPicker
@@ -157,7 +157,7 @@ private extension ContentView {
     }
 }
 
-private extension ContentView {
+private extension ShellView {
     var panelToggleButton: some View {
         Button(.panelToggle, systemImage: "sidebar.right") {
             viewModel.send(.showPanel(!viewState.showsPanel))
@@ -165,7 +165,7 @@ private extension ContentView {
     }
 }
 
-private extension ContentView {
+private extension ShellView {
     var selectedSection: Binding<LibrarySection> {
         viewModel.binding(\.section, send: ShellViewModel.ViewEvent.selectSection)
     }
@@ -184,5 +184,5 @@ private extension ContentView {
 }
 
 #Preview {
-    ContentView(viewModel: ShellViewModel(dependencies: .init(readings: Reading.samples)))
+    ShellView(viewModel: ShellViewModel(dependencies: .init(readings: Reading.samples)))
 }

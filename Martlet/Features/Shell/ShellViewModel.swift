@@ -33,13 +33,6 @@ final class ShellViewModel: ViewModel {
         }
     }
 
-    enum ViewEvent {
-        case selectSection(LibrarySection)
-        case selectReading(Reading.ID?)
-        case showPanel(Bool)
-        case selectPanel(Panel)
-    }
-
     let viewState = ViewState()
     private let dependencies: Dependencies
 
