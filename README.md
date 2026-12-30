@@ -2,7 +2,7 @@
 
 **Learn Swift on Mac.**
 
-> **Early work in progress.** Initial macOS 15 SwiftUI project scaffold is in place; architecture decisions (ADRs) and v1 features are up next.
+> **Early work in progress.** Martlet requires macOS 26 or later and currently uses sample data.
 
 Learning Swift usually means juggling Swift Evolution tabs, saved articles, and copy-pasting context into AI chats by hand. Martlet is a native macOS app that keeps your Swift reading library, notes, and your own AI agent in one place.
 
@@ -17,7 +17,7 @@ Learning Swift usually means juggling Swift Evolution tabs, saved articles, and 
 
 ## Requirements & Building
 
-- macOS 15+ and Xcode with Swift 6.
+- macOS 26+ and Xcode with Swift 6.
 - Open `Martlet.xcodeproj` in Xcode, or run:
 
 ```sh
