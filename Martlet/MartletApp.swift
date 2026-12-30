@@ -6,6 +6,6 @@ struct MartletApp: App {
         WindowGroup {
             ContentView()
         }
-        .defaultSize(width: 960, height: 640)
+        .defaultSize(width: 1360, height: 820)
     }
 }
