@@ -4,7 +4,7 @@ A small view model pattern for SwiftUI, built on `@Observable`. Supports macOS 1
 
 - **`ViewModel`** holds one `ViewState` and receives every `ViewEvent`.
 - **`ViewState`** is an `@Observable` class, so SwiftUI updates only the views that read the property that changed.
-- **`AnyViewModel`** wraps a view model for a view to use. The view can read the state and send events, but it can't change the state directly.
+- **`AnyViewModel`** wraps a view model for a view to use. Views read state and send events. The wrapper exposes the state object, so its properties retain their own access levels.
 
 ## Write a view model
 
@@ -58,7 +58,7 @@ final class SearchViewModel: ViewModel {
 }
 ```
 
-- **Mark every state property `fileprivate(set)`** and keep the state in the same file as its view model. Without it, views can change the property directly, and the compiler won't warn you.
+- **Keep writes in the view model.** This single-file example uses `fileprivate(set)` to restrict setters to the file. Martlet keeps state in a separate file with module-visible setters. Code review enforces the convention that views send events for all edits. See [ADR-001](../../docs/adr/001-viewmodel-observable.md).
 - **Reset with a method** instead of replacing the state object, so no view keeps the old one.
 - **The state is shared, not copied.** To compare before and after, save the values you need, not the state object.
 

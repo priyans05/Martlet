@@ -63,6 +63,7 @@
         "MARKETING_VERSION": "0.1.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "com.priyans.Martlet",
         "PRODUCT_NAME": "$(TARGET_NAME)",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
       },
     }, {
       "name": "MartletTests",
