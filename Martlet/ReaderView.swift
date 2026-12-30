@@ -12,9 +12,9 @@ struct ReaderView: View {
                     Text(reading.summary).foregroundStyle(.secondary)
                 }
                 Divider()
-                Text("Introduction").font(.title2.bold())
+                Text(.readerIntroduction).font(.title2.bold())
                 Text(reading.explanation).lineSpacing(5)
-                Text("Example").font(.title2.bold())
+                Text(.readerExample).font(.title2.bold())
                 ScrollView(.horizontal) {
                     Text(reading.example)
                         .font(.system(.body, design: .monospaced))
@@ -22,7 +22,7 @@ struct ReaderView: View {
                         .padding()
                 }
                 .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
-                Label("Sample reading", systemImage: "doc.text")
+                Label(.readerSample, systemImage: "doc.text")
                     .font(.callout).foregroundStyle(.secondary)
             }
             .font(.system(size: 16))
@@ -46,7 +46,7 @@ struct SampleConversation: View {
                     .background(.tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
                     .frame(maxWidth: .infinity, alignment: .trailing)
                 Text(reading.answer).lineSpacing(4)
-                Text("Sample conversation").font(.caption).foregroundStyle(.secondary)
+                Text(.panelSample).font(.caption).foregroundStyle(.secondary)
             }
             .textSelection(.enabled)
         }

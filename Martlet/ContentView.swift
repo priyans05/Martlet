@@ -36,20 +36,20 @@ private extension ContentView {
     }
 
     var librarySection: some View {
-        Section("Library") {
+        Section(.sidebarLibrary) {
             rows([.proposals, .book, .articles, .videos, .documentation])
         }
     }
 
     var personalSection: some View {
-        Section("Yours") {
+        Section(.sidebarYours) {
             rows([.notes, .highlights, .chats])
         }
     }
 
     func rows(_ sections: [LibrarySection]) -> some View {
         ForEach(sections, id: \.self) { section in
-            Label(section.rawValue, systemImage: section.symbol)
+            Label(section.title, systemImage: section.symbol)
         }
     }
 }
@@ -64,7 +64,7 @@ private extension ContentView {
                 emptyReadingList
             }
         }
-        .navigationTitle(viewState.section.rawValue)
+        .navigationTitle(viewState.section.title)
         .navigationSplitViewColumnWidth(min: 200, ideal: 270)
     }
 
@@ -84,9 +84,9 @@ private extension ContentView {
 
     var emptyReadingList: some View {
         ContentUnavailableView(
-            viewState.section.rawValue,
+            viewState.section.title,
             systemImage: viewState.section.symbol,
-            description: Text("No sample items")
+            description: Text(.listNoSamples)
         )
     }
 }
@@ -106,12 +106,12 @@ private extension ContentView {
     var emptyReader: some View {
         if viewState.readings.isEmpty {
             ContentUnavailableView(
-                "No readings here yet",
+                .readerEmpty,
                 systemImage: viewState.section.symbol,
-                description: Text("Try Proposals or Swift Book.")
+                description: Text(.readerSuggestion)
             )
         } else {
-            ContentUnavailableView("Select a reading", systemImage: "book")
+            ContentUnavailableView(.readerSelect, systemImage: "book")
         }
     }
 }
@@ -128,9 +128,9 @@ private extension ContentView {
     }
 
     var panelPicker: some View {
-        Picker("Study panel", selection: selectedPanel) {
+        Picker(.panelTitle, selection: selectedPanel) {
             ForEach(ShellViewModel.Panel.allCases, id: \.self) { panel in
-                Text(panel.rawValue)
+                Text(panel.title)
             }
         }
         .pickerStyle(.segmented)
@@ -146,20 +146,20 @@ private extension ContentView {
                     .id(reading.id)
             case .notes:
                 ContentUnavailableView(
-                    "No notes",
+                    .panelNoNotes,
                     systemImage: "note.text",
                     description: Text(reading.title)
                 )
             }
         } else {
-            ContentUnavailableView("No reading open", systemImage: "book.closed")
+            ContentUnavailableView(.panelNoReading, systemImage: "book.closed")
         }
     }
 }
 
 private extension ContentView {
     var panelToggleButton: some View {
-        Button("Toggle Notes and Ask", systemImage: "sidebar.right") {
+        Button(.panelToggle, systemImage: "sidebar.right") {
             viewModel.send(.showPanel(!viewState.showsPanel))
         }
     }

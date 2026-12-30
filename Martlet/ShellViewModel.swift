@@ -1,3 +1,4 @@
+import Foundation
 import Observation
 import ViewModelKit
 
@@ -7,9 +8,16 @@ final class ShellViewModel: ViewModel {
         let readings: [Reading]
     }
 
-    enum Panel: String, CaseIterable {
-        case notes = "Notes"
-        case ask = "Ask"
+    enum Panel: Hashable, CaseIterable {
+        case notes
+        case ask
+
+        var title: LocalizedStringResource {
+            switch self {
+            case .notes: .panelNotes
+            case .ask: .panelAsk
+            }
+        }
     }
 
     @Observable
