@@ -4,7 +4,7 @@ import SwiftUI
 struct MartletApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(viewModel: ShellViewModel(dependencies: .init(readings: Reading.samples)))
         }
         .defaultSize(width: 1360, height: 820)
     }
