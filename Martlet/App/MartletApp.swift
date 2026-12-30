@@ -6,6 +6,5 @@ struct MartletApp: App {
         WindowGroup {
             ShellView(viewModel: ShellViewModel(dependencies: .init(readings: Reading.samples)))
         }
-        .defaultSize(width: 1360, height: 820)
     }
 }

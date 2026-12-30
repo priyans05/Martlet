@@ -3,34 +3,70 @@ import SwiftUI
 struct ReaderView: View {
     let reading: Reading
 
+    @ScaledMetric(relativeTo: .body) private var readingSize = Typography.readingSize
+
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(reading.id).font(.headline).foregroundStyle(.secondary)
-                    Text(reading.title).font(.system(size: 32, weight: .bold))
-                    Text(reading.summary).foregroundStyle(.secondary)
-                }
-                Divider()
-                Text(.readerIntroduction).font(.title2.bold())
-                Text(reading.explanation).lineSpacing(5)
-                Text(.readerExample).font(.title2.bold())
-                ScrollView(.horizontal) {
-                    Text(reading.example)
-                        .font(.system(.body, design: .monospaced))
-                        .lineSpacing(5)
-                        .padding()
-                }
-                .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
-                Label(.readerSample, systemImage: "doc.text")
-                    .font(.callout).foregroundStyle(.secondary)
-            }
-            .font(.system(size: 16))
-            .textSelection(.enabled)
-            .frame(maxWidth: 680, alignment: .leading)
-            .padding(32)
-            .frame(maxWidth: .infinity)
+            content
         }
         .frame(minWidth: 350)
+    }
+}
+
+private extension ReaderView {
+    var content: some View {
+        VStack(alignment: .leading, spacing: Spacing.xLarge) {
+            header
+            Divider()
+            introduction
+            codeExample
+            sampleLabel
+        }
+        .font(.system(size: readingSize))
+        .textSelection(.enabled)
+        .frame(maxWidth: Layout.readingMaxWidth, alignment: .leading)
+        .padding(Spacing.xxLarge)
+        .frame(maxWidth: .infinity)
+    }
+
+    var header: some View {
+        VStack(alignment: .leading, spacing: Spacing.small) {
+            Text(reading.id)
+                .font(Typography.headline)
+                .foregroundStyle(.secondary)
+            Text(reading.title)
+                .font(Typography.pageTitle)
+            Text(reading.summary)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    var introduction: some View {
+        VStack(alignment: .leading, spacing: Spacing.small) {
+            Text(.readerIntroduction)
+                .font(Typography.sectionTitle)
+            Text(reading.explanation)
+                .lineSpacing(Spacing.xSmall)
+        }
+    }
+
+    var codeExample: some View {
+        VStack(alignment: .leading, spacing: Spacing.small) {
+            Text(.readerExample)
+                .font(Typography.sectionTitle)
+            ScrollView(.horizontal) {
+                Text(reading.example)
+                    .font(Typography.code)
+                    .lineSpacing(Spacing.xSmall)
+                    .padding(Spacing.large)
+            }
+            .readingBlock(.quaternary)
+        }
+    }
+
+    var sampleLabel: some View {
+        Label(.readerSample, systemImage: "doc.text")
+            .font(Typography.callout)
+            .foregroundStyle(.secondary)
     }
 }

@@ -4,35 +4,6 @@ import ViewModelKit
 
 @MainActor @Observable
 final class ShellViewModel: ViewModel {
-    struct Dependencies {
-        let readings: [Reading]
-    }
-
-    enum Panel: Hashable, CaseIterable {
-        case notes
-        case ask
-
-        var title: LocalizedStringResource {
-            switch self {
-            case .notes: .panelNotes
-            case .ask: .panelAsk
-            }
-        }
-    }
-
-    @Observable
-    final class ViewState {
-        fileprivate(set) var section: LibrarySection = .proposals
-        fileprivate(set) var readings: [Reading] = []
-        fileprivate(set) var selection: Reading.ID?
-        fileprivate(set) var showsPanel = true
-        fileprivate(set) var panel: Panel = .ask
-
-        var reading: Reading? {
-            readings.first { $0.id == selection }
-        }
-    }
-
     let viewState = ViewState()
     private let dependencies: Dependencies
 
@@ -46,17 +17,56 @@ final class ShellViewModel: ViewModel {
         case .selectSection(let section):
             if section != viewState.section { select(section) }
         case .selectReading(let id):
-            viewState.selection = id
+            selectReading(id)
         case .showPanel(let show):
-            viewState.showsPanel = show
+            showPanel(show)
         case .selectPanel(let panel):
-            viewState.panel = panel
+            selectPanel(panel)
         }
     }
+}
 
-    private func select(_ section: LibrarySection) {
+extension ShellViewModel {
+    struct Dependencies {
+        let readings: [Reading]
+    }
+}
+
+extension ShellViewModel {
+    enum Panel: Hashable, CaseIterable {
+        case notes
+        case ask
+
+        var title: LocalizedStringResource {
+            switch self {
+            case .notes: .panelNotes
+            case .ask: .panelAsk
+            }
+        }
+    }
+}
+
+private extension ShellViewModel {
+    func select(_ section: LibrarySection) {
+        let readings = dependencies.readings.filter { $0.section == section }
+        updateSection(section, readings: readings)
+    }
+
+    func updateSection(_ section: LibrarySection, readings: [Reading]) {
         viewState.section = section
-        viewState.readings = dependencies.readings.filter { $0.section == section }
-        viewState.selection = viewState.readings.first?.id
+        viewState.readings = readings
+        viewState.selection = readings.first?.id
+    }
+
+    func selectReading(_ id: Reading.ID?) {
+        viewState.selection = id
+    }
+
+    func showPanel(_ show: Bool) {
+        viewState.showsPanel = show
+    }
+
+    func selectPanel(_ panel: Panel) {
+        viewState.panel = panel
     }
 }

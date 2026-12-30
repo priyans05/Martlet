@@ -5,15 +5,36 @@ struct SampleConversation: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text(reading.question)
-                    .padding(10)
-                    .background(.tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-                Text(reading.answer).lineSpacing(4)
-                Text(.panelSample).font(.caption).foregroundStyle(.secondary)
-            }
-            .textSelection(.enabled)
+            content
         }
+    }
+}
+
+private extension SampleConversation {
+    var content: some View {
+        VStack(alignment: .leading, spacing: Spacing.large) {
+            question
+            answer
+            sampleLabel
+        }
+        .textSelection(.enabled)
+    }
+
+    var question: some View {
+        Text(reading.question)
+            .padding(Spacing.medium)
+            .readingBlock(.tint.opacity(0.12))
+            .frame(maxWidth: .infinity, alignment: .trailing)
+    }
+
+    var answer: some View {
+        Text(reading.answer)
+            .lineSpacing(Spacing.xSmall)
+    }
+
+    var sampleLabel: some View {
+        Text(.panelSample)
+            .font(Typography.caption)
+            .foregroundStyle(.secondary)
     }
 }

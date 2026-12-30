@@ -69,17 +69,17 @@ private extension ShellView {
     }
 
     func readingRow(_ item: Reading) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: Spacing.xSmall) {
             Text(item.id)
-                .font(.caption)
+                .font(Typography.caption)
                 .foregroundStyle(.secondary)
             Text(item.title)
-                .font(.headline)
+                .font(Typography.headline)
             Text(item.summary)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, Spacing.small)
     }
 
     var emptyReadingList: some View {
@@ -118,12 +118,12 @@ private extension ShellView {
 
 private extension ShellView {
     var studyPanel: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: Spacing.xLarge) {
             panelPicker
             panelContent
             Spacer(minLength: 0)
         }
-        .padding()
+        .padding(Spacing.large)
         .inspectorColumnWidth(min: 240, ideal: 290, max: 400)
     }
 
